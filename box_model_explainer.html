@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+        <head>
+            <!-- Metadata about the document -->
+            <!-- Character encoding -->
+            <meta charset="UTF-8">
+            <!-- Viewport for responsive design -->
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <!-- styling -->
+            <style>
+                .box {
+                    width: 200px;
+                    height: 100px;
+
+                    /* Spacing inside the box */
+                    padding: 20px;
+
+                    /* Border around the box */
+                    border: 2px solid black;
+
+                    /*Spacing outside the box*/
+
+                    margin: 10px;
+                    
+                 }
+                .element {
+                    color: #333;                    /* text color (hex) */
+                    background-color: rgb(255, 0, 0); /* background (RGB) */
+                    background: linear-gradient(to right, blue, purple); /* gradient */
+                    opacity: 0.8;                   /* transparency (0-1) */
+                }
+                .text {
+                    font-family: Arial, sans-serif;
+                    font-size: 16px;
+                    color: red;
+                    font-weight: bold;              /* or 300, 400, 700, etc. */
+                    text-align: center;             /* left, right, center, justify */
+                    text-transform: uppercase;      /* uppercase, lowercase, capitalize */
+                    letter-spacing: 1px;
+                    line-height: 1.5;
+                }
+
+                .container {
+                    width: 100%;
+                    max-width: 500px;
+                    height: 50  px;
+                    min-height: 300px;
+                
+                    /* Shorthand: top right bottom left */
+                    margin: 10px 20px 10px 20px;
+                    /* or: top-bottom left-right */
+                    padding: 10px 20px;
+                }
+
+                .card {
+                    text-align: center;
+                    width:10%;
+                    border: 1px solid #ddd;
+                    border-radius: 8px;              /* rounded corners */
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* horizontal vertical blur color */
+                }
+
+                .element_grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 9px;
+                    background: #dbeafe;
+                    padding: 12px;
+                    border: 1px solid #a3c0ee;
+                }
+                .element_position_static {
+                    position: static;
+                }
+
+                .element_position_relative {
+                    position: relative;
+                }
+                .grid-container {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+                    gap: 15px;                               /* space between items */
+                    padding: 20px;
+                    background: #f0f0f0;
+                    border: 2px solid #ccc;
+                }
+
+                .grid-item {
+                    background: #4a90e2;
+                    color: white;
+                    padding: 20px;
+                    text-align: center;
+                    border-radius: 4px;
+                    font-weight: bold;
+                }
+
+                /* Example of spanning multiple columns */
+                .grid-item-wide {
+                    grid-column: span 3;  /* takes up 2 columns */
+                    background: #e27d4a;
+                }
+
+                button {
+                    color: white;
+                    background-color: black;
+
+                }
+                button:hover {
+                    background-color: red;
+                }
+
+            </style>
+            <!-- Title of the document -->    
+            <title>Box Model</title>
+
+            <h1>Box Model</h1>
+            <p>
+                Every HTML element is a rectangular box with four parts:        
+            </p>
+
+            <pre>
+            ┌─────────────────────────────────────┐
+            │           Margin (outside)          │
+            │  ┌───────────────────────────────┐  │
+            │  │  Border                       │  │
+            │  │  ┌─────────────────────────┐  │  │
+            │  │  │  Padding                │  │  │
+            │  │  │  ┌───────────────────┐  │  │  │
+            │  │  │  │    Content        │  │  │  │
+            │  │  │  │   (text/image)    │  │  │  │
+            │  │  │  └───────────────────┘  │  │  │
+            │  │  └─────────────────────────┘  │  │
+            │  └───────────────────────────────┘  │
+            └─────────────────────────────────────┘
+            </pre>
+
+        <div class="element text container">
+            This is a styled box using <b>.element</b>, <b>.text</b>, and <b>.container</b> classes!
+            <br>
+            <small>(Notice the color, background gradient, opacity, custom font, centering, padding, margin, and max width.)</small>
+        </div>
+
+        <div class="card">
+            Card 1
+        </div>
+
+        <h2>Display Property Examples</h2>
+        <div style="margin-bottom:30px;">
+            <h3>display: block</h3>
+            <div style="display: block; background: #e5f4ff; padding: 8px; margin-bottom: 4px; border: 1px solid #b4d8ed;">
+                .element { display: block }
+            </div>
+            <span style="display: block; background: #e5f4ff; padding: 8px; border: 1px solid #b4d8ed;">This element stretches to the full container width, stacking below the previous.</span>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>display: inline</h3>
+            <div>
+                <span style="display: inline; background: #f5e1ff; padding: 8px; border: 1px solid #ccacef;">.element { display: inline }</span>
+                <span style="display: inline; background: #f5e1ff; padding: 8px; border: 1px solid #ccacef;">Next to each other</span>
+            </div>
+            <br>
+            <small>Inline elements only take as much width as needed, and do not force a line break.</small>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>display: inline-block</h3>
+            <div>
+                <span style="display: inline-block; background: #ffecc0; padding: 12px; width: 120px; border: 1px solid #ffd17a;">.element { display: inline-block }</span>
+                <span style="display: inline-block; background: #ffecc0; padding: 12px; width: 120px; border: 1px solid #ffd17a;">Width and height respected</span>
+            </div>
+            <small>Inline-block flows like inline, but lets you set width/height.</small>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>display: none</h3>
+            <div>
+                
+                <span style="display: none; background: #ffd6d6; padding: 8px; border: 1px solid #ff8a8a;">I am invisible (.element { display: none })</span>
+                
+            </div>
+            <small>The hidden element above does not take up any space.</small>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>display: grid</h3>
+            <div class="element_grid">
+                <div style="background: #b3d4fc; padding: 10px; border: 1px solid #8db8e6;">.element 1</div>
+                <div style="background: #b3d4fc; padding: 10px; border: 1px solid #8db8e6;">.element 2</div>
+                <div style="background: #b3d4fc; padding: 10px; border: 1px solid #8db8e6;">.element 3</div>
+            </div>
+            <small>Grid container arranges children into rows and columns.</small>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>position: static <small>(with <code>.element_position_static</code>)</small></h3>
+            <div>
+                <div class="element_position_static" style="background: #f0f0f0; padding: 10px; border: 1px solid #cccccc; margin-bottom: 6px;">
+                    .element_position_static (position: static)
+                </div>
+                <small>Static is the default positioning—elements flow normally in the document.</small>
+            </div>
+        </div>
+
+        <div style="margin-bottom:30px;">
+            <h3>position: relative <small>(with <code>.element_position_relative</code>)</small></h3>
+            <div style="position: relative; height: 64px;">
+                <div class="element_position_relative" style="left: 30px; top: 3px; background: #e2defc; padding: 10px; border: 1px solid #a59aec;">
+                    .element_position_relative (position: relative; left: 30px; top: 12px)
+                </div>
+                <small>Relative moves an element relative to its normal position: left 30px, top 12px.</small>
+            </div>
+        </div>
+
+        <h3>.grid-container example</h3>
+        <div class="grid-container">
+            <div class="grid-item">Item 1</div>
+            <div class="grid-item">Item 2</div>
+            <div class="grid-item">Item 3</div>
+            <div class="grid-item">Item 4</div>
+            <div class="grid-item">Item 5</div>
+            <div class="grid-item">
+                <button>Btn</button>
+                
+            </div>
+            <div class="grid-item-wide">Item 6 (spans 2 columns)</div>
+        </div>
+
+        <small>
+            The <b>.grid-container</b> creates a 3-column grid layout with 15px gap between items.<br>
+            <b>.grid-item</b> elements flow into the grid automatically.<br>
+            <b>.grid-item-wide</b> uses <code>grid-column: span 2</code> to take up 2 columns.
+        </small>
+
+
+
+
+
+            
+        </head>
+    <body>
+
+    </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html> 
+<!-- Tells the browser this is an HTML5 document -->
+<html lang="en">  
+    <!-- root element that contains everything -->
+<head>
+    <!-- Metadata about the document -->
+    <!-- Character encoding -->
+    <meta charset="UTF-8">
+    <!-- Viewport for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title of the document -->    
+    <title>Basics</title>
+    <style>
+        span {
+            color: grey;
+            font-size: 30px
+        }
+        button:hover {
+            background-color: yellowgreen;
+        }
+        #header {
+            font-size: 10px;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 style="color: blue; font-size: 16px;">Styled text inline</h1>
+    <p>Text styled from an external styles.css file</p>
+    <span>Text styled from an internal styles in the head of html</span>
+    <br>
+    
+    <button onclick="changeColor()">
+        BtnClick
+    </button>
+
+    <h2 id="header">Styled by the internal styless in body for elements with id='header'</h2>
+
+    <button onclick="alert('Alerting!')">Click Me</button>
+
+    <script>
+    function changeColor() {
+        const text = document.querySelector('p');
+        if (text.style.color === "green") {
+            text.style.color = "yellow";
+        } else {
+            text.style.color = "green";
+        }
+    }
+    </script>
+</body>
+</html>

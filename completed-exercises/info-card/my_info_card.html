@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Metadata about the document -->
+         <!-- Character encoding -->
+        <meta charset="UTF-8">
+        <!-- Viewport for responsive design -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Title of the document -->    
+        <title>My Info Card</title>
+    </head>
+    <body>
+        <h1>Lucas</h1>
+        <h2>About Me</h2>
+        <p>
+            <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+        </p>
+        <img src="image.jpg" width="40%">
+        <div class="skills">
+            <h3>My Skills</h3>
+            <ol>
+                <li>Python Programming</li>
+                <li>AI Tools</li>
+                <li>Context Engineering</li>
+            </ol>
+        </div>
+
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Favorite</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Food</td>
+                    <td>Pizza</td>
+                </tr>
+                <tr>
+                    <td>Sport</td>
+                    <td>Grappling</td>
+                </tr>
+                <tr>
+                    <td>Programming Language</td>
+                    <td>Python</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form id="contact-form">
+            <input type="text" placeholder="Your Email">
+            <select id="reasons">
+                <option value="option1">Course</option>
+                <option value="option2">AI</option>
+                <option value="option3">Tooling</option>
+            </select>
+            <button type="Submit">Submit</button>
+        </form>
+        <button data-action="add-skill" onclick="showMessage()">
+            Click Me
+        </button>
+
+        <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+        <script>
+            function showMessage() {
+                const ol = document.querySelector("ol");
+                if (ol){
+                    const li = document.createElement('li');
+                    li.textContent="Javascript";
+                    ol.appendChild(li);
+                }
+            }
+        </script>
+    </body>
+</html>

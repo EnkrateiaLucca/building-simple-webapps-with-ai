@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Card - Style Variations</title>
+    <style>
+        /* Navigation Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #333;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-bar button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: #555;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .nav-bar button:hover {
+            background: #777;
+        }
+
+        .nav-bar button.active {
+            background: #007bff;
+        }
+
+        .content-wrapper {
+            margin-top: 70px;
+        }
+
+        .variation {
+            display: none;
+            min-height: calc(100vh - 70px);
+        }
+
+        .variation.active {
+            display: block;
+        }
+
+        .view-all-container {
+            display: none;
+            padding: 1rem;
+            background: #f5f5f5;
+            height: calc(100vh - 70px);
+            overflow: hidden;
+        }
+
+        .view-all-container.active {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .view-all-container > div {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .view-all-container .variation {
+            display: block !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            transform: scale(0.7);
+            transform-origin: top left;
+            width: 142.857%;
+            height: 142.857%;
+        }
+
+        .variation-label {
+            background: #333;
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Variation 1: Modern Minimalist */
+        .variation-1 {
+            background: #ffffff;
+            padding: 3rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .variation-1 h1 {
+            font-size: 3rem;
+            font-weight: 200;
+            color: #222;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .variation-1 h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #666;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .variation-1 h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+
+        .variation-1 p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 600px;
+        }
+
+        .variation-1 img {
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .variation-1 .skills {
+            margin: 2rem 0;
+        }
+
+        .variation-1 ol {
+            list-style-position: inside;
+            padding: 0;
+        }
+
+        .variation-1 li {
+            padding: 0.5rem 0;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .variation-1 table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .variation-1 th {
+            background: #f8f8f8;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .variation-1 td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .variation-1 form {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+        }
+
+        .variation-1 input, .variation-1 select {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .variation-1 button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #222;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .variation-1 button:hover {
+            background: #444;
+        }
+
+        .variation-1 a {
+            color: #222;
+            text-decoration: none;
+            border-bottom: 2px solid #222;
+            display: inline-block;
+            margin-top: 2rem;
+        }
+
+        /* Variation 2: Dark Mode Professional */
+        .variation-2 {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            padding: 3rem;
+            font-family: 'Arial', sans-serif;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .variation-2 h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .variation-2 h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #00ff88;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .variation-2 h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .variation-2 p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+
+        .variation-2 img {
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 3px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .variation-2 .skills {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .variation-2 ol {
+            padding-left: 1.5rem;
+        }
+
+        .variation-2 li {
+            padding: 0.5rem 0;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        .variation-2 table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .variation-2 th {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+
+        .variation-2 td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c0c0c0;
+        }
+
+        .variation-2 form {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+        }
+
+        .variation-2 input, .variation-2 select {
+            padding: 0.8rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e0e0;
+        }
+
+        .variation-2 button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            color: #1e1e1e;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .variation-2 button:hover {
+            transform: scale(1.05);
+        }
+
+        .variation-2 a {
+            color: #00ff88;
+            text-decoration: none;
+            border-bottom: 2px solid #00ff88;
+            display: inline-block;
+            margin-top: 2rem;
+            transition: color 0.3s;
+        }
+
+        .variation-2 a:hover {
+            color: #00d4ff;
+            border-bottom-color: #00d4ff;
+        }
+
+        /* Variation 3: Colorful Gradient */
+        .variation-3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 3rem;
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .variation-3 h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .variation-3 h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .variation-3 h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffeb3b;
+            margin-bottom: 1rem;
+        }
+
+        .variation-3 p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .variation-3 img {
+            border-radius: 50%;
+            margin: 2rem 0;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .variation-3 .skills {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .variation-3 ol {
+            padding-left: 2rem;
+        }
+
+        .variation-3 li {
+            padding: 0.8rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .variation-3 table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .variation-3 th {
+            background: rgba(255, 235, 59, 0.5);
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .variation-3 td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .variation-3 form {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 400px;
+        }
+
+        .variation-3 input, .variation-3 select {
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .variation-3 button {
+            padding: 1rem 2rem;
+            border: none;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .variation-3 button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .variation-3 a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .variation-3 a:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Variation 4: Classic/Traditional */
+        .variation-4 {
+            background: #f9f9f9;
+            padding: 2rem;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #333;
+        }
+
+        .variation-4 .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border: 3px double #8b4513;
+            padding: 2rem;
+            box-shadow: 0 0 0 10px #f9f9f9, 0 0 0 12px #8b4513;
+        }
+
+        .variation-4 h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            border-bottom: 3px solid #8b4513;
+            padding-bottom: 1rem;
+        }
+
+        .variation-4 h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #654321;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #daa520;
+            padding-bottom: 0.5rem;
+        }
+
+        .variation-4 h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #654321;
+            margin-bottom: 1rem;
+        }
+
+        .variation-4 p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+            border-left: 4px solid #daa520;
+            padding-left: 1rem;
+        }
+
+        .variation-4 img {
+            display: block;
+            margin: 2rem auto;
+            border: 5px solid #8b4513;
+            padding: 5px;
+            background: white;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .variation-4 .skills {
+            border: 2px solid #8b4513;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            background: #fff8dc;
+        }
+
+        .variation-4 ol {
+            padding-left: 2rem;
+        }
+
+        .variation-4 li {
+            padding: 0.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .variation-4 table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border: 2px solid #8b4513;
+        }
+
+        .variation-4 th {
+            background: #daa520;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #8b4513;
+        }
+
+        .variation-4 td {
+            padding: 1rem;
+            border: 1px solid #8b4513;
+            background: white;
+        }
+
+        .variation-4 form {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border: 2px solid #8b4513;
+            padding: 1.5rem;
+            background: #fff8dc;
+        }
+
+        .variation-4 input, .variation-4 select {
+            padding: 0.8rem;
+            border: 2px solid #8b4513;
+            font-size: 1rem;
+            font-family: Georgia, serif;
+        }
+
+        .variation-4 button {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #8b4513;
+            background: #daa520;
+            color: #333;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: Georgia, serif;
+            transition: background 0.3s;
+        }
+
+        .variation-4 button:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        .variation-4 a {
+            color: #8b4513;
+            text-decoration: underline;
+            display: inline-block;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        /* Variation 5: Modern Card Layout */
+        .variation-5 {
+            background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 3rem;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .variation-5 .card-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .variation-5 .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .variation-5 .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .variation-5 .header-card {
+            background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .variation-5 h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0;
+            padding-bottom: 1rem;
+        }
+
+        .variation-5 h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1e88e5;
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .variation-5 h2::before {
+            content: "▶";
+            font-size: 1rem;
+        }
+
+        .variation-5 h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e88e5;
+            margin: 0 0 1rem 0;
+        }
+
+        .variation-5 p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin: 0;
+        }
+
+        .variation-5 img {
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .variation-5 .image-card {
+            text-align: center;
+        }
+
+        .variation-5 .skills {
+            margin: 0;
+        }
+
+        .variation-5 ol {
+            padding-left: 1.5rem;
+            margin: 0;
+        }
+
+        .variation-5 li {
+            padding: 0.5rem 0;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .variation-5 table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .variation-5 th {
+            background: #e3f2fd;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #1e88e5;
+            border-bottom: 2px solid #1e88e5;
+        }
+
+        .variation-5 td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+        }
+
+        .variation-5 form {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .variation-5 input, .variation-5 select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .variation-5 input:focus, .variation-5 select:focus {
+            outline: none;
+            border-color: #42a5f5;
+        }
+
+        .variation-5 button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .variation-5 button:hover {
+            transform: scale(1.05);
+        }
+
+        .variation-5 .link-card {
+            text-align: center;
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+        }
+
+        .variation-5 a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <button onclick="showVariation(1)" id="btn-1">Minimalist</button>
+        <button onclick="showVariation(2)" id="btn-2">Dark Mode</button>
+        <button onclick="showVariation(3)" id="btn-3">Colorful</button>
+        <button onclick="showVariation(4)" id="btn-4">Classic</button>
+        <button onclick="showVariation(5)" id="btn-5">Cards</button>
+        <button onclick="showAll()" id="btn-all">View All</button>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- Variation 1: Modern Minimalist -->
+        <div class="variation variation-1 active" id="variation-1">
+            <h1>Lucas</h1>
+            <h2>About Me</h2>
+            <p>
+                <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+            </p>
+            <img src="image.jpg" width="40%">
+            <div class="skills">
+                <h3>My Skills</h3>
+                <ol>
+                    <li>Python Programming</li>
+                    <li>AI Tools</li>
+                    <li>Context Engineering</li>
+                </ol>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Favorite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Food</td>
+                        <td>Pizza</td>
+                    </tr>
+                    <tr>
+                        <td>Sport</td>
+                        <td>Grappling</td>
+                    </tr>
+                    <tr>
+                        <td>Programming Language</td>
+                        <td>Python</td>
+                    </tr>
+                </tbody>
+            </table>
+            <form id="contact-form-1">
+                <input type="text" placeholder="Your Email">
+                <select id="reasons-1">
+                    <option value="option1">Course</option>
+                    <option value="option2">AI</option>
+                    <option value="option3">Tooling</option>
+                </select>
+                <button type="Submit">Submit</button>
+            </form>
+            <button data-action="add-skill" onclick="showMessage(1)">
+                "Click Me"
+            </button>
+
+            <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+        </div>
+
+        <!-- Variation 2: Dark Mode Professional -->
+        <div class="variation variation-2" id="variation-2">
+            <h1>Lucas</h1>
+            <h2>About Me</h2>
+            <p>
+                <span style="color:#ff4444">I'm Lucas,</span> former AI engineer, currently AI instructor.
+            </p>
+            <img src="image.jpg" width="40%">
+            <div class="skills">
+                <h3>My Skills</h3>
+                <ol>
+                    <li>Python Programming</li>
+                    <li>AI Tools</li>
+                    <li>Context Engineering</li>
+                </ol>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Favorite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Food</td>
+                        <td>Pizza</td>
+                    </tr>
+                    <tr>
+                        <td>Sport</td>
+                        <td>Grappling</td>
+                    </tr>
+                    <tr>
+                        <td>Programming Language</td>
+                        <td>Python</td>
+                    </tr>
+                </tbody>
+            </table>
+            <form id="contact-form-2">
+                <input type="text" placeholder="Your Email">
+                <select id="reasons-2">
+                    <option value="option1">Course</option>
+                    <option value="option2">AI</option>
+                    <option value="option3">Tooling</option>
+                </select>
+                <button type="Submit">Submit</button>
+            </form>
+            <button data-action="add-skill" onclick="showMessage(2)">
+                "Click Me"
+            </button>
+
+            <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+        </div>
+
+        <!-- Variation 3: Colorful Gradient -->
+        <div class="variation variation-3" id="variation-3">
+            <h1>Lucas</h1>
+            <h2>About Me</h2>
+            <p>
+                <span style="color:#ff1744">I'm Lucas,</span> former AI engineer, currently AI instructor.
+            </p>
+            <img src="image.jpg" width="40%">
+            <div class="skills">
+                <h3>My Skills</h3>
+                <ol>
+                    <li>Python Programming</li>
+                    <li>AI Tools</li>
+                    <li>Context Engineering</li>
+                </ol>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Favorite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Food</td>
+                        <td>Pizza</td>
+                    </tr>
+                    <tr>
+                        <td>Sport</td>
+                        <td>Grappling</td>
+                    </tr>
+                    <tr>
+                        <td>Programming Language</td>
+                        <td>Python</td>
+                    </tr>
+                </tbody>
+            </table>
+            <form id="contact-form-3">
+                <input type="text" placeholder="Your Email">
+                <select id="reasons-3">
+                    <option value="option1">Course</option>
+                    <option value="option2">AI</option>
+                    <option value="option3">Tooling</option>
+                </select>
+                <button type="Submit">Submit</button>
+            </form>
+            <button data-action="add-skill" onclick="showMessage(3)">
+                "Click Me"
+            </button>
+
+            <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+        </div>
+
+        <!-- Variation 4: Classic/Traditional -->
+        <div class="variation variation-4" id="variation-4">
+            <div class="container">
+                <h1>Lucas</h1>
+                <h2>About Me</h2>
+                <p>
+                    <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                </p>
+                <img src="image.jpg" width="40%">
+                <div class="skills">
+                    <h3>My Skills</h3>
+                    <ol>
+                        <li>Python Programming</li>
+                        <li>AI Tools</li>
+                        <li>Context Engineering</li>
+                    </ol>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Favorite</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Food</td>
+                            <td>Pizza</td>
+                        </tr>
+                        <tr>
+                            <td>Sport</td>
+                            <td>Grappling</td>
+                        </tr>
+                        <tr>
+                            <td>Programming Language</td>
+                            <td>Python</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <form id="contact-form-4">
+                    <input type="text" placeholder="Your Email">
+                    <select id="reasons-4">
+                        <option value="option1">Course</option>
+                        <option value="option2">AI</option>
+                        <option value="option3">Tooling</option>
+                    </select>
+                    <button type="Submit">Submit</button>
+                </form>
+                <button data-action="add-skill" onclick="showMessage(4)">
+                    "Click Me"
+                </button>
+
+                <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+            </div>
+        </div>
+
+        <!-- Variation 5: Modern Card Layout -->
+        <div class="variation variation-5" id="variation-5">
+            <div class="card-container">
+                <div class="card header-card">
+                    <h1>Lucas</h1>
+                </div>
+
+                <div class="card">
+                    <h2>About Me</h2>
+                    <p>
+                        <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                    </p>
+                </div>
+
+                <div class="card image-card">
+                    <img src="image.jpg" width="60%">
+                </div>
+
+                <div class="card">
+                    <div class="skills">
+                        <h3>My Skills</h3>
+                        <ol>
+                            <li>Python Programming</li>
+                            <li>AI Tools</li>
+                            <li>Context Engineering</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>My Favorites</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Favorite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Food</td>
+                                <td>Pizza</td>
+                            </tr>
+                            <tr>
+                                <td>Sport</td>
+                                <td>Grappling</td>
+                            </tr>
+                            <tr>
+                                <td>Programming Language</td>
+                                <td>Python</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>Contact Me</h2>
+                    <form id="contact-form-5">
+                        <input type="text" placeholder="Your Email">
+                        <select id="reasons-5">
+                            <option value="option1">Course</option>
+                            <option value="option2">AI</option>
+                            <option value="option3">Tooling</option>
+                        </select>
+                        <button type="Submit">Submit</button>
+                    </form>
+                    <button data-action="add-skill" onclick="showMessage(5)">
+                        "Click Me"
+                    </button>
+                </div>
+
+                <div class="card link-card">
+                    <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View All Container -->
+        <div class="view-all-container" id="view-all">
+            <div>
+                <div class="variation-label">Minimalist</div>
+                <div class="variation variation-1" style="display: block !important;">
+                    <h1>Lucas</h1>
+                    <h2>About Me</h2>
+                    <p>
+                        <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                    </p>
+                    <img src="image.jpg" width="40%">
+                    <div class="skills">
+                        <h3>My Skills</h3>
+                        <ol>
+                            <li>Python Programming</li>
+                            <li>AI Tools</li>
+                            <li>Context Engineering</li>
+                        </ol>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Favorite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Food</td>
+                                <td>Pizza</td>
+                            </tr>
+                            <tr>
+                                <td>Sport</td>
+                                <td>Grappling</td>
+                            </tr>
+                            <tr>
+                                <td>Programming Language</td>
+                                <td>Python</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form>
+                        <input type="text" placeholder="Your Email">
+                        <select>
+                            <option value="option1">Course</option>
+                            <option value="option2">AI</option>
+                            <option value="option3">Tooling</option>
+                        </select>
+                        <button type="button">Submit</button>
+                    </form>
+                    <button data-action="add-skill">"Click Me"</button>
+                    <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                </div>
+            </div>
+
+            <div>
+                <div class="variation-label">Dark Mode</div>
+                <div class="variation variation-2" style="display: block !important;">
+                    <h1>Lucas</h1>
+                    <h2>About Me</h2>
+                    <p>
+                        <span style="color:#ff4444">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                    </p>
+                    <img src="image.jpg" width="40%">
+                    <div class="skills">
+                        <h3>My Skills</h3>
+                        <ol>
+                            <li>Python Programming</li>
+                            <li>AI Tools</li>
+                            <li>Context Engineering</li>
+                        </ol>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Favorite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Food</td>
+                                <td>Pizza</td>
+                            </tr>
+                            <tr>
+                                <td>Sport</td>
+                                <td>Grappling</td>
+                            </tr>
+                            <tr>
+                                <td>Programming Language</td>
+                                <td>Python</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form>
+                        <input type="text" placeholder="Your Email">
+                        <select>
+                            <option value="option1">Course</option>
+                            <option value="option2">AI</option>
+                            <option value="option3">Tooling</option>
+                        </select>
+                        <button type="button">Submit</button>
+                    </form>
+                    <button data-action="add-skill">"Click Me"</button>
+                    <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                </div>
+            </div>
+
+            <div>
+                <div class="variation-label">Colorful</div>
+                <div class="variation variation-3" style="display: block !important;">
+                    <h1>Lucas</h1>
+                    <h2>About Me</h2>
+                    <p>
+                        <span style="color:#ff1744">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                    </p>
+                    <img src="image.jpg" width="40%">
+                    <div class="skills">
+                        <h3>My Skills</h3>
+                        <ol>
+                            <li>Python Programming</li>
+                            <li>AI Tools</li>
+                            <li>Context Engineering</li>
+                        </ol>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Favorite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Food</td>
+                                <td>Pizza</td>
+                            </tr>
+                            <tr>
+                                <td>Sport</td>
+                                <td>Grappling</td>
+                            </tr>
+                            <tr>
+                                <td>Programming Language</td>
+                                <td>Python</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <form>
+                        <input type="text" placeholder="Your Email">
+                        <select>
+                            <option value="option1">Course</option>
+                            <option value="option2">AI</option>
+                            <option value="option3">Tooling</option>
+                        </select>
+                        <button type="button">Submit</button>
+                    </form>
+                    <button data-action="add-skill">"Click Me"</button>
+                    <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                </div>
+            </div>
+
+            <div>
+                <div class="variation-label">Classic</div>
+                <div class="variation variation-4" style="display: block !important;">
+                    <div class="container">
+                        <h1>Lucas</h1>
+                        <h2>About Me</h2>
+                        <p>
+                            <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                        </p>
+                        <img src="image.jpg" width="40%">
+                        <div class="skills">
+                            <h3>My Skills</h3>
+                            <ol>
+                                <li>Python Programming</li>
+                                <li>AI Tools</li>
+                                <li>Context Engineering</li>
+                            </ol>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Favorite</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Food</td>
+                                    <td>Pizza</td>
+                                </tr>
+                                <tr>
+                                    <td>Sport</td>
+                                    <td>Grappling</td>
+                                </tr>
+                                <tr>
+                                    <td>Programming Language</td>
+                                    <td>Python</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <form>
+                            <input type="text" placeholder="Your Email">
+                            <select>
+                                <option value="option1">Course</option>
+                                <option value="option2">AI</option>
+                                <option value="option3">Tooling</option>
+                            </select>
+                            <button type="button">Submit</button>
+                        </form>
+                        <button data-action="add-skill">"Click Me"</button>
+                        <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="variation-label">Cards</div>
+                <div class="variation variation-5" style="display: block !important;">
+                    <div class="card-container">
+                        <div class="card header-card">
+                            <h1>Lucas</h1>
+                        </div>
+                        <div class="card">
+                            <h2>About Me</h2>
+                            <p>
+                                <span style="color:red">I'm Lucas,</span> former AI engineer, currently AI instructor.
+                            </p>
+                        </div>
+                        <div class="card image-card">
+                            <img src="image.jpg" width="60%">
+                        </div>
+                        <div class="card">
+                            <div class="skills">
+                                <h3>My Skills</h3>
+                                <ol>
+                                    <li>Python Programming</li>
+                                    <li>AI Tools</li>
+                                    <li>Context Engineering</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h2>My Favorites</h2>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Favorite</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Food</td>
+                                        <td>Pizza</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sport</td>
+                                        <td>Grappling</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Programming Language</td>
+                                        <td>Python</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card">
+                            <h2>Contact Me</h2>
+                            <form>
+                                <input type="text" placeholder="Your Email">
+                                <select>
+                                    <option value="option1">Course</option>
+                                    <option value="option2">AI</option>
+                                    <option value="option3">Tooling</option>
+                                </select>
+                                <button type="button">Submit</button>
+                            </form>
+                            <button data-action="add-skill">"Click Me"</button>
+                        </div>
+                        <div class="card link-card">
+                            <a href="https://automatalearninglab.thinkific.com/" target="_blank">Visit My course page</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showVariation(num) {
+            // Hide all variations and view-all
+            document.querySelectorAll('.variation').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-all').classList.remove('active');
+
+            // Show selected variation
+            document.getElementById('variation-' + num).classList.add('active');
+
+            // Update button states
+            document.querySelectorAll('.nav-bar button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + num).classList.add('active');
+        }
+
+        function showAll() {
+            // Hide all individual variations
+            document.querySelectorAll('.variation').forEach(v => v.classList.remove('active'));
+
+            // Show view-all
+            document.getElementById('view-all').classList.add('active');
+
+            // Update button states
+            document.querySelectorAll('.nav-bar button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-all').classList.add('active');
+        }
+
+        function showMessage(variationNum) {
+            const variations = document.querySelectorAll('#variation-' + variationNum + ' ol');
+            variations.forEach(ol => {
+                if (ol) {
+                    const li = document.createElement('li');
+                    li.textContent = 'Javascript';
+                    ol.appendChild(li);
+                }
+            });
+        }
+
+        // Set initial active button
+        document.getElementById('btn-1').classList.add('active');
+    </script>
+</body>
+</html>

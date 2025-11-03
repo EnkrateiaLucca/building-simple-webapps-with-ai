@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1762174069037,
+    "text": "Figure out the full structure content for the course with unique insights",
+    "completed": true,
+    "createdAt": "2025-11-03T12:47:49.037Z",
+    "completedAt": "2025-11-03T12:47:52.153Z"
+  },
+  {
+    "id": 1762174056905,
+    "text": "Finish preparing the course about building apps with ai tools",
+    "completed": false,
+    "createdAt": "2025-11-03T12:47:36.905Z",
+    "completedAt": null
+  }
+]
